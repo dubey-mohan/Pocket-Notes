@@ -15,5 +15,9 @@ export const utils = {
             clearTimeout(timer);
             timer = setTimeout(() => {fn(...args)}, delay);
         };
-    }
+    },
+
+    parseTags: (tags) => {
+        return String(tags).split(",").map((tag) => tag.trim().toLowerCase()).filter((tag) => tag !== "")
+    } 
 }

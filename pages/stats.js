@@ -17,7 +17,7 @@ export async function renderStatsPage(root) {
                  <button class = "retry">Try Again</button>
             </div>
         `;
-        root.querySelector(".retry").addEventListner("click", () => renderStatsPage(root));
+        document.querySelector(".retry").addEventListner("click", () => renderStatsPage(root));
         return;
     }
 
