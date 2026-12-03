@@ -30,6 +30,7 @@ export function renderFormPage(root) {
                 <label for = "due">Due</label>
                 <input id = "due" name = "due" type = "date">
                 <p class = "hint">Optional</p>
+                <p class = "field-error" hidden></p>
             </div>
 
             <div class = "save-field">
@@ -57,16 +58,35 @@ export function renderFormPage(root) {
         };
     }
 
+    function validate(note) {
+        const errors = {}
+        if (!note.title) errors.title = "Give your note a title";
+        if (note.due && note.due < utils.dayKey(new Date())) {errors.due = "Past date can't be due date"};
+        return errors
+    }
+
+    function showErrors(form, errors) {
+
+        for (const errorEl of form.querySelectorAll('.field-error')) {
+            const field = errorEl.closest(".field").querySelector("input");
+            const message = errors[field.name]
+
+            errorEl.textContent = message ?? "";
+            errorEl.hidden = false;
+            field.classList.toggle("invalid", Boolean(message))
+        }
+    }
+
     async function saveNote(form) {
         const note = readForm(form);
-        const errors = validate(note)
-        showErrors(form, errors)
+        const errors = validate(note);
+        showErrors(form, errors);
 
         if (Object.keys(errors).length > 0) return
 
-        const button = form.querySelector()
-        button.disabled = True
-        button.textContent = "Saving..."
+        const button = form.querySelector(".save");
+        button.disabled = true;
+        button.textContent = "Saving...";
 
         try {
             await api.create(note)
@@ -76,7 +96,7 @@ export function renderFormPage(root) {
             console.error(err)
             showToast(`Couldn't save the note: ${err.message}`)
         } finally {
-            button.disabled = False
+            button.disabled = false
             button.textContent = 'Save Note'
         }
     }

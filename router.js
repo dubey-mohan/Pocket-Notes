@@ -2,11 +2,13 @@ import { renderNotesPage } from "./pages/list.js";
 import { renderStatsPage } from "./pages/stats.js";
 import { renderNotFoundPage } from "./pages/not-found.js";
 import { renderFormPage } from "./pages/form.js";
+import { renderDetailPage } from "./pages/detail.js";
 
 const routes = [
     {pattern: /^\/$/, page: renderNotesPage},
     {pattern: /^\/stats$/, page: renderStatsPage},
-    {pattern: /^\/new$/, page: renderFormPage}
+    {pattern: /^\/new$/, page: renderFormPage},
+    {pattern: /^\/notes\/(?<id>\d+)$/, page: renderDetailPage}
 ];
 
 function matchRoute(path) {

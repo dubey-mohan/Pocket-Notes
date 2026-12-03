@@ -118,7 +118,7 @@ function renderNote(note){
         <section class = "note" data-id = "${id}">
             <input class="done-toggle" type = "checkbox" ${done ? "checked" : ""}>
             <div class = "note-body">
-                <h3>${utils.escapeHTML(title)}</h3>
+                <h3><a href = "#/notes/${id}">${utils.escapeHTML(title)}</a></h3>
                 <p>${utils.escapeHTML(body)}</p>
                 <footer>
                     <div class = "note-tags">${tagHTML}</div>

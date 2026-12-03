@@ -255,10 +255,9 @@ color: var(--muted);
 }
 
 .field .hint {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text);
   font-size: 0.8rem;
-  color: var(--danger);
 }
 
 .field label {
@@ -301,6 +300,38 @@ color: var(--muted);
   border-radius: 5px;
   cursor: pointer;
 }
+
+.field-error {
+  font-size: 0.8rem;
+  color: var(--danger);
+  font-style: italic;
+}
+
+.invalid {
+  border: 3px solid red;
+}
+
+.get-note {
+  display: flex;
+  justify-content: space-between;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.detail-actions a, .detail-actions button {
+  border: 1px solid var(--ink);
+  marker: none;
+  background-color: var(--ink);
+  color: var(--text);
+  padding: 3px;
+  border-radius: 5px;
+}
+
+
 
 
 
