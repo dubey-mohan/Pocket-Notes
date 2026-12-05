@@ -83,8 +83,9 @@ a:hover {
   width: 18px;
   height: 18px;
   margin-top: 5px;
-
+  cursor: pointer;
 }
+
 .note-body {
   display: flex;
   flex-direction: column;
@@ -111,8 +112,27 @@ a:hover {
 }
 
 .note-body a {
+  position: relative;
   text-decoration: none;
   color: var(--font);
+}
+
+.note-body a:hover {
+  opacity: 70%;
+}
+
+.note-body a:hover::after {
+  content: "Click to Edit or Delete this Note.";
+  position: absolute;
+  bottom: 100%;
+  left: 80%;
+  background: var(--bg);
+  color: white;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
 }
 
 .tag {
@@ -125,6 +145,11 @@ a:hover {
   font-family: var(--font);
   font-size: 0.8rem;
   color: var(--ink);
+}
+
+.tag:hover {
+  background-color: whitesmoke;
+  color: black;
 }
 
 .note-created-at {
@@ -156,13 +181,17 @@ color: var(--muted);
   font-size: 0.9rem;
   padding: 5px;
   margin: 0px;
-
+  cursor: pointer;
 }
 
 .search-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.sort-notes:hover {
+  opacity: 90%;
 }
 
 .search-notes {
