@@ -110,6 +110,11 @@ a:hover {
   align-items: center;
 }
 
+.note-body a {
+  text-decoration: none;
+  color: var(--font);
+}
+
 .tag {
   width: fit-content;
   height: 30px;
@@ -319,16 +324,31 @@ color: var(--muted);
 .detail-actions {
   display: flex;
   align-items: center;
-  gap: 10px
+  gap: 15px
 }
 
-.detail-actions a, .detail-actions button {
+.detail-actions a {
   border: 1px solid var(--ink);
   marker: none;
   background-color: var(--ink);
   color: var(--text);
-  padding: 3px;
+  padding: 2.5px 4px 2.5px 4px;
   border-radius: 5px;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.detail-actions button {
+  border: 1px solid var(--ink);
+  marker: none;
+  background-color: var(--ink);
+  color: var(--text);
+  padding: 4px;
+  border-radius: 5px;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
 }
 
 

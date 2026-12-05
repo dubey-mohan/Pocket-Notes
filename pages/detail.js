@@ -5,7 +5,7 @@ import { ApiError } from "../errors.js";
 
 export async function renderDetailPage(root, params) {
     const id = Number(params.id)
-    root.html = `<p> Loading Notes...</p>`
+    root.innerHTML = `<p> Loading Notes...</p>`
 
     let note;
 
@@ -21,7 +21,7 @@ export async function renderDetailPage(root, params) {
                 <a href = "#/">Back to notes</a>
             </div>
             `
-            return
+            return;
         }
 
         root.innerHTML = `
@@ -31,6 +31,7 @@ export async function renderDetailPage(root, params) {
             </div>
         `;
         root.querySelector(".retry").addEventListner("click", () => renderDetailPage(root, params))
+        return;
     }
 
     renderNoteDetail(root, note)
@@ -38,14 +39,14 @@ export async function renderDetailPage(root, params) {
 
 
 function renderNoteDetail(root, note) {
-    const {id, title, body, tags = [], done, createdAt}  = note
+    const {id, title, body  = "", tags = [], createdAt}  = note
 
     const tagHTML = tags.map((tag) => `<div class = "tag">${utils.escapeHTML(tag)}</div>`).join("")
 
     root.innerHTML =  `
         <section class = "get-note" data-id = "${id}">
             <div class = "note-body">
-                <h3><a href = "#/notes/${id}">${utils.escapeHTML(title)}</a></h3>
+                <h1>${utils.escapeHTML(title)}</h1>
                 <p>${utils.escapeHTML(body)}</p>
                 <footer>
                     <div class = "note-tags">${tagHTML}</div>
@@ -63,4 +64,24 @@ function renderNoteDetail(root, note) {
             </div>
         </section>
     `;
+    
+    const deleteButton = root.querySelector(".delete");
+    deleteButton.addEventListener("click", () => deleteNote(id, deleteButton))
+}
+
+async function deleteNote(id, button) {
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+        await api.remove(id)
+        showToast("Note has been successfully deleted !")
+        location.hash = "#/"
+    } catch (err) {
+        console.error(err);
+        showToast(`Couldn't delete the note ${err.message}`)
+        button.disabled = false;
+        button.textContent = "Delete";
+    }
 }
