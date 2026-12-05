@@ -60,6 +60,10 @@ body {
   margin-bottom: 100px;
 }
 
+.main h1 a {
+  color: var(--font);
+}
+
 nav {
   display: flex;
   font-size: 1rem;
@@ -68,8 +72,9 @@ nav {
   gap: 1rem;
 }
 
-a:hover {
+nav a:hover {
   cursor: pointer;
+  opacity: 90%;
 }
 
 .note {
