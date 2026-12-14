@@ -30,7 +30,7 @@ export async function renderDetailPage(root, params) {
                 <button class = "retry">Try again</button>
             </div>
         `;
-        root.querySelector(".retry").addEventListner("click", () => renderDetailPage(root, params))
+        root.querySelector(".retry").addEventListener("click", () => renderDetailPage(root, params))
         return;
     }
 

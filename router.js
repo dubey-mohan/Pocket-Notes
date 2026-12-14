@@ -8,7 +8,8 @@ const routes = [
     {pattern: /^\/$/, page: renderNotesPage},
     {pattern: /^\/stats$/, page: renderStatsPage},
     {pattern: /^\/new$/, page: renderFormPage},
-    {pattern: /^\/notes\/(?<id>\d+)$/, page: renderDetailPage}
+    {pattern: /^\/notes\/(?<id>\d+)$/, page: renderDetailPage},
+    {pattern: /^\/notes\/(?<id>\d+)\/edit$/, page: renderFormPage}
 ];
 
 function matchRoute(path) {
